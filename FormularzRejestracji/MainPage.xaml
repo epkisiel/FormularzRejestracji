@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FormularzRejestracji.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Grid 
+                ColumnSpacing="50"
+                RowSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition
+                        Width="*"/>
+                    <ColumnDefinition
+                        Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid.RowDefinitions>
+                    <RowDefinition
+                        Height="80"/>
+                    <RowDefinition
+                        Height="80"/>
+                    <RowDefinition
+                        Height="80"/>
+                    <RowDefinition
+                        Height="50"/>
+                </Grid.RowDefinitions>
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    Spacing="5">
+                <Label
+                    Text="Imię"/>
+                <Entry
+                    MaxLength="50"
+                    Keyboard="Default" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Grid.Row="1"
+                    Spacing="5">
+                    <Label
+                        Text="Płeć"/>
+                    <Picker>
+                        <Picker.Items>
+                            <x:String>Kobieta</x:String>
+                            <x:String>Mężczyzna</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Spacing="5">
+                    <Label
+                        Text="Data urodzenia"/>
+                    <DatePicker                    
+                        MinimumDate="01/01/1950"
+                        MaximumDate="12/31/2006"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    Spacing="5">
+                    <Label
+                        Text="Email"/>
+                    <Entry
+                        Keyboard="Email"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    Spacing="5">
+                    <Label 
+                        Text="Hasło"/>
+                    <Entry
+                        IsPassword="True"
+                        MaxLength="50"/>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout
+                    Grid.Row="2"
+                    Grid.Column="1">
+                    <CheckBox
+                        x:Name="myCheckBox"
+                        CheckedChanged="myCheckBox_CheckedChanged"/>
+                    <Label
+                        Text="Akceptuję warunki użytkowania"
+                        VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Button
+                    x:Name="myButton"
+                    Text="Zarejestruj"
+                    IsEnabled="False"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Grid.Row="3"
+                    Clicked="Button_Clicked"
+                    HorizontalOptions="Center"/>
+
+            </Grid>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
